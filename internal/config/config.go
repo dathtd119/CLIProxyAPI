@@ -67,6 +67,12 @@ type Config struct {
 	// DisableCooling disables quota cooldown scheduling when true.
 	DisableCooling bool `yaml:"disable-cooling" json:"disable-cooling"`
 
+	// ClaudeToolPrefixDisabled disables the proxy_ tool name prefix for Claude OAuth requests.
+	// When true, tool names are sent to Anthropic unchanged and no stripping is needed on response.
+	// Default false preserves existing behavior. Set true if your downstream client already handles
+	// tool name normalization (e.g. IronClaw's normalize_tool_name).
+	ClaudeToolPrefixDisabled bool `yaml:"claude-tool-prefix-disabled" json:"claude-tool-prefix-disabled"`
+
 	// RequestRetry defines the retry times when the request failed.
 	RequestRetry int `yaml:"request-retry" json:"request-retry"`
 	// MaxRetryInterval defines the maximum wait time in seconds before retrying a cooled-down credential.
